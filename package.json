@@ -1,6 +1,7 @@
 {
   "name": "piano-picnic",
   "version": "1.0.0",
+  "description": "Music education game with a sampled piano, staff reading, and a grand-staff sheet scanner.",
   "private": true,
   "engines": {
     "node": ">=22.13.0"

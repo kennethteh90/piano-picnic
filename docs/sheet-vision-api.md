@@ -14,7 +14,7 @@ Browser (sheet reader)
   │  optional: Turnstile token
   ▼
 POST /api/sheet-vision  (Cloudflare Worker / vinext route)
-  │  rate limit + daily quota (KV — TODO)
+  │  per-IP rate limit (KV `SHEET_VISION_RATELIMIT`)
   │  GEMINI_API_KEY (secret, never client)
   ▼
 Gemini Flash → JSON only

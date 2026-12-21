@@ -12,7 +12,8 @@ npm test        # typecheck + lint + unit + fuzz + integration
 npm run audit   # production dependency audit
 ```
 
-Requires Node.js `>=22.13.0` (Node 24 recommended).
+Requires Node.js `>=22.13.0` (Node 24 recommended). The live game is at
+[piano.codingagents.cc/v1](https://piano.codingagents.cc/v1).
 
 ## Before opening a PR
 
