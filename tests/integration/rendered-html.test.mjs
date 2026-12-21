@@ -1,5 +1,20 @@
 import assert from "node:assert/strict";
+import { registerHooks } from "node:module";
 import test from "node:test";
+
+// Vinext 1.4 leaves `cloudflare:workers` external in the production entry.
+// Node tests supply request bindings explicitly and do not have that runtime.
+registerHooks({
+  resolve(specifier, context, nextResolve) {
+    if (specifier === "cloudflare:workers") {
+      return {
+        shortCircuit: true,
+        url: "data:text/javascript,export const env = {}; export const tracing = undefined;",
+      };
+    }
+    return nextResolve(specifier, context);
+  },
+});
 
 // Integration tests: build output is loaded once and exercised through its
 // real Worker entry point.

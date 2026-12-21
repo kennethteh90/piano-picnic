@@ -10,21 +10,15 @@ updates:
       development-dependencies:
         dependency-type: development
     ignore:
-      # eslint-plugin-jsx-a11y 6.x does not yet support ESLint 10.
+      # eslint-plugin-jsx-a11y 6.10.2 peers on ESLint ^9 and does not support ESLint 10.
       - dependency-name: eslint
         update-types: ["version-update:semver-major"]
       - dependency-name: "@eslint/js"
         update-types: ["version-update:semver-major"]
-      # typescript-eslint 8.x currently peers on TypeScript < 6.1.
+      # typescript-eslint 8.76 peers on TypeScript < 6.1, so TypeScript 7 cannot lint yet.
       - dependency-name: typescript
-        update-types: ["version-update:semver-major"]
-      # fast-check 5 drops the default export used by the fuzz tests.
-      - dependency-name: fast-check
-        update-types: ["version-update:semver-major"]
-      # @cloudflare/vite-plugin 2 changes the Vite config typing used here.
+        versions: [">=7"]
+      # Vinext still deploys this Worker with Wrangler and dist/server output.
+      # @cloudflare/vite-plugin 2 switches config to cloudflare.config.ts and deploy to cf.
       - dependency-name: "@cloudflare/vite-plugin"
-        update-types: ["version-update:semver-major"]
-      - dependency-name: "@types/node"
-        update-types: ["version-update:semver-major"]
-      - dependency-name: globals
         update-types: ["version-update:semver-major"]

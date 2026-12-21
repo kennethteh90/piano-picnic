@@ -2,7 +2,7 @@
 // per assertion, so these act as lightweight fuzzers for the pure game logic.
 import assert from "node:assert/strict";
 import test from "node:test";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { sameNotes, shuffledIndices } from "../../app/lib/music-theory.ts";
 import { safeRelativeReturnPath } from "../../app/lib/return-path.ts";
 
