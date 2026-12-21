@@ -18,3 +18,13 @@ updates:
       # typescript-eslint 8.x currently peers on TypeScript < 6.1.
       - dependency-name: typescript
         update-types: ["version-update:semver-major"]
+      # fast-check 5 drops the default export used by the fuzz tests.
+      - dependency-name: fast-check
+        update-types: ["version-update:semver-major"]
+      # @cloudflare/vite-plugin 2 changes the Vite config typing used here.
+      - dependency-name: "@cloudflare/vite-plugin"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: globals
+        update-types: ["version-update:semver-major"]
